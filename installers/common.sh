@@ -66,12 +66,19 @@ ollama(){
  ollama --version | grep -F "$OLLAMA_VERSION" || fail 'Versão Ollama diferente.'
  sudo install -d /etc/systemd/system/ollama.service.d
  sudo install -m 0644 "$ROOT/templates/ollama/lumi.conf" /etc/systemd/system/ollama.service.d/lumi.conf
+ # Temporarily permit model provisioning only; restore isolation on exit.
  sudo systemctl daemon-reload
  sudo systemctl enable --now ollama
  sudo systemctl restart ollama
- ollama pull qwen2.5:0.5b
- ollama pull smollm2:135m-instruct-q4_0
- /usr/bin/python3 "$ROOT/scripts/verify-artifacts.py" --models
+ # Pull only during installation, with network access explicitly enabled.
+ (
+  trap 'sudo systemctl set-property --runtime ollama.service IPAddressDeny=any IPAddressAllow=localhost' EXIT
+  sudo systemctl set-property --runtime ollama.service IPAddressDeny= IPAddressAllow=
+  ollama pull qwen2.5:0.5b
+  ollama pull smollm2:135m-instruct-q4_0
+  /usr/bin/python3 "$ROOT/scripts/verify-artifacts.py" --models
+ )
+ sudo systemctl set-property ollama.service IPAddressDeny=any IPAddressAllow=localhost
 }
 openvoiceos(){
  local uv="$HOME/.local/bin/uv"
@@ -86,12 +93,13 @@ lumi(){
  clone_pin https://github.com/fexdelux/lumi.git "$HOME/lumi" "$LUMI_REF"
  mkdir -p "$HOME/lumi/"{config,cache,logs}
  local uv="$HOME/.local/bin/uv"
- for skill in lumi-identity lumi-fallback; do "$uv" pip install --python "$HOME/.venvs/ovos312/bin/python" --no-deps -e "$HOME/lumi/skills/$skill"; done
+ for skill in lumi-identity lumi-fallback; do "$uv" pip install --python "$HOME/.venvs/ovos312/bin/python" --no-deps --no-build-isolation --reinstall "$HOME/lumi/skills/$skill"; done
  for name in display weather audio; do
   [[ -e "$HOME/lumi/config/$name.json" ]] || cp "$ROOT/templates/display/$name.json" "$HOME/lumi/config/$name.json"
  done
  touch "$HOME/lumi/cache/weather.request"
 }
+tts(){ bash "$ROOT/installers/tts.sh"; }
 data(){ (cd "$HOME/lumi/data/import" && sha256sum -c SHA256SUMS); /usr/bin/python3 "$HOME/lumi/scripts/import-municipios.py"; }
 services(){ bash "$ROOT/installers/services.sh"; }
 validation(){ bash "$ROOT/doctor.sh"; }

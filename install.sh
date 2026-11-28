@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
-steps=(preflight system memory python lcd ollama openvoiceos lumi data services validation)
+steps=(preflight system memory python lcd ollama openvoiceos lumi tts data services validation)
 usage(){ echo "bash install.sh --dry-run | --apply | --only STEP | --status"; }
 mode="${1:---dry-run}"
 case "$mode" in
@@ -19,7 +19,7 @@ source "$ROOT/local.env"
 : "${BUS_LOCK:=$ROOT/manifests/locks/bus.txt}"
 : "${CORE_LOCK:=$ROOT/manifests/locks/core.txt}"
 : "${CONSTRAINTS:=$ROOT/manifests/locks/constraints-stable.txt}"
-export ROOT
+export ROOT ENABLE_POWER PYTHON312_VERSION
 source "$ROOT/installers/common.sh"
 preflight
 for step in "${steps[@]}"; do

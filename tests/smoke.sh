@@ -28,4 +28,19 @@ grep -Fxq 'TriggerLimitIntervalSec=60s' templates/systemd/lumi-weather.path
 grep -Fxq 'TriggerLimitBurst=10' templates/systemd/lumi-weather.path
 grep -Fxq 'OnCalendar=*-*-* *:0/5:00' templates/systemd/lumi-weather.timer
 /usr/bin/python3 scripts/verify-artifacts.py --manifest-only
+grep -Fq 'lumi tts data services' install.sh
+grep -Fxq 'espeak-ng' manifests/apt-packages.txt
+grep -Fxq 'Environment="OLLAMA_KEEP_ALIVE=-1"' templates/ollama/lumi.conf
+for file in templates/ollama/lumi.conf templates/systemd/lumi-messagebus.service templates/systemd/lumi-speech.service; do
+ grep -Fxq 'IPAddressDeny=any' "$file"
+ grep -Fxq 'IPAddressAllow=localhost' "$file"
+done
+grep -Fq 'lumi-speech.service' installers/services.sh
+python3 - <<'PY'
+import json,re
+from pathlib import Path
+voices=json.loads(Path('manifests/artifacts.json').read_text())['tts']['voices']
+assert {v['name'] for v in voices} == {'pt_BR-faber-medium.onnx','pt_BR-faber-medium.onnx.json'}
+assert all(re.fullmatch('[0-9a-f]{64}',v['sha256']) for v in voices)
+PY
 echo 'Smoke estático OK; não valida hardware nem instalação.'

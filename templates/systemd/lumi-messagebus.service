@@ -10,5 +10,7 @@ ExecStart=@HOME@/.venvs/ovos/bin/ovos-messagebus
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
+IPAddressDeny=any
+IPAddressAllow=localhost
 [Install]
 WantedBy=multi-user.target

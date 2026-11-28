@@ -33,5 +33,18 @@
     "python3-evdev": "1.9.1-1",
     "python3-pil:arm64": "11.1.0-5+deb13u4",
     "udev": "257.13-1~deb13u1"
+  },
+  "tts": {
+    "python": "3.12.16",
+    "voices": [
+      {
+        "name": "pt_BR-faber-medium.onnx",
+        "sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc"
+      },
+      {
+        "name": "pt_BR-faber-medium.onnx.json",
+        "sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261"
+      }
+    ]
   }
 }
