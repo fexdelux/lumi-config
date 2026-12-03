@@ -1,0 +1,28 @@
+[Unit]
+Description=LUMI Listening Service
+After=lumi-messagebus.service sound.target
+Requires=lumi-messagebus.service
+PartOf=lumi-messagebus.service
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@HOME@/lumi
+Environment=HOME=@HOME@
+Environment=LANG=C.UTF-8
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=@HOME@/.venvs/lumi-stt/bin/python @HOME@/lumi/scripts/lumi-listening-service.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
