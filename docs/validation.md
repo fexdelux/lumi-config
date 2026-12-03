@@ -13,3 +13,10 @@ Evidências do protótipo: UI v0.3.7 iniciou e navegou nas duas skills; RSS 4827
 Pendências: start-limit-hit de weather.path sob chamadas repetidas, proteção global, atualização repetida do inventário, reconexão touch, timeout de parada Core, firewall efetivo, alimentação histórica 0x50000.
 
 Evidência de 27/11/2026: 39 testes automatizados, 11 verificações finais de touchscreen e 4 verificações de proteção JSON aprovados. Display em repouso: 1,33% de um núcleo em 30 s; 557 MiB disponíveis, swap zero. Não é teste prolongado nem validação de instalação limpa.
+
+## STT candidato 0.6.0
+- [x] Protótipo: 163 testes automatizados e ciclo de feedback sonoro correlacionado.
+- [ ] Instalação limpa STT, verificação de artefatos e idempotência.
+- [ ] Reboot e interação física offline.
+- [ ] Bloqueio de captura durante feedback e isolamento de eventos de outras interações.
+- [ ] Alimentação sem subtensão/throttling; não relaxar preflight.

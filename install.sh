@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
-steps=(preflight system memory python lcd ollama openvoiceos lumi tts data services validation)
+steps=(preflight system memory python lcd ollama openvoiceos lumi tts stt data services validation)
 usage(){ echo "bash install.sh --dry-run | --apply | --only STEP | --status"; }
 mode="${1:---dry-run}"
 case "$mode" in

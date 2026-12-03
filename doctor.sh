@@ -7,7 +7,7 @@ free -h
 swapon --show
 df -h /
 for cmd in 'measure_temp' 'get_throttled'; do vcgencmd "$cmd" 2>/dev/null || true; done
-for unit in lumi-messagebus lumi-core lumi-display lumi-speech lumi-weather.timer lumi-weather.path ollama; do
+for unit in lumi-messagebus lumi-core lumi-display lumi-speech lumi-listening lumi-weather.timer lumi-weather.path ollama; do
  printf '%s: ' "$unit"; systemctl is-active "$unit" || true
 done
 ls -l /dev/fb* /dev/snd/control* 2>/dev/null || true
@@ -32,3 +32,12 @@ fi
 command -v espeak-ng || true
 ls -lh "$HOME/lumi/models/tts/"*.onnx* 2>/dev/null || true
 ollama ps 2>/dev/null || true
+
+echo '===== STT ====='
+if [[ -x "$HOME/.venvs/lumi-stt/bin/python" ]]; then
+ "$HOME/.venvs/lumi-stt/bin/python" --version
+ (cd "$HOME/lumi" && "$HOME/.venvs/lumi-stt/bin/python" -c 'from importlib.metadata import version; from stt.config import STTConfig; from pathlib import Path; c=STTConfig().load(); print("Vosk:", version("vosk")); print("STT:", c); print("Modelo presente:", (Path("models/stt") / c["model"]).is_dir())') || echo 'STT: diagnóstico indisponível.'
+else
+ echo 'STT: ambiente ausente.'
+fi
+systemctl is-enabled lumi-listening.service 2>/dev/null || true

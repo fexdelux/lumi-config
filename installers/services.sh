@@ -19,5 +19,5 @@ if [[ "${ENABLE_POWER:-no}" = yes ]]; then
  sudo install -m 0644 "$tmp/power.conf" /etc/systemd/system/lumi-display.service.d/power.conf
 fi
 sudo systemctl daemon-reload
-sudo systemctl enable --now lumi-messagebus.service lumi-core.service lumi-display.service lumi-speech.service lumi-weather.timer lumi-weather.path
+sudo systemctl enable --now lumi-messagebus.service lumi-core.service lumi-display.service lumi-speech.service lumi-listening.service lumi-weather.timer lumi-weather.path
 # Real power operations remain opt-in; existing operator overrides are preserved.

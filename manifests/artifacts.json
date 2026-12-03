@@ -46,5 +46,17 @@
         "sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261"
       }
     ]
+  },
+  "stt": {
+    "observed_on": "2026-12-02",
+    "python": "3.12.16",
+    "vosk": "0.3.45",
+    "constraints_sha256": "5663ac58e31c26e9c9387f04c5007e14f1b2070e0cfd527949b599de44a006b3",
+    "model": {
+      "name": "vosk-model-small-pt-0.3",
+      "archive": "vosk-model-small-pt-0.3.zip",
+      "url": "https://alphacephei.com/vosk/models/vosk-model-small-pt-0.3.zip",
+      "sha256": "6e1ce909032e1afa7a88e68a3d628ecafff302bdf195befab308826c395e93b7"
+    }
   }
 }

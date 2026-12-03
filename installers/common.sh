@@ -100,6 +100,7 @@ lumi(){
  touch "$HOME/lumi/cache/weather.request"
 }
 tts(){ bash "$ROOT/installers/tts.sh"; }
+stt(){ bash "$ROOT/installers/stt.sh"; }
 data(){ (cd "$HOME/lumi/data/import" && sha256sum -c SHA256SUMS); /usr/bin/python3 "$HOME/lumi/scripts/import-municipios.py"; }
 services(){ bash "$ROOT/installers/services.sh"; }
 validation(){ bash "$ROOT/doctor.sh"; }
