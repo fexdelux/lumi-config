@@ -20,3 +20,11 @@ Evidência de 27/11/2026: 39 testes automatizados, 11 verificações finais de t
 - [ ] Reboot e interação física offline.
 - [ ] Bloqueio de captura durante feedback e isolamento de eventos de outras interações.
 - [ ] Alimentação sem subtensão/throttling; não relaxar preflight.
+
+## Wake word candidata a 0.7.0
+
+- [x] Verificador de runtime STT executado no Pi com as gramáticas de Lumi e Luna.
+- [ ] Em instalação limpa em cartão separado, confirme wake desativada por padrão e serviço de escuta habilitado.
+- [x] O verificador da etapa STT preservou byte a byte a configuração existente em um ambiente isolado no Pi.
+- [x] O mantenedor homologou a WW-11. O Pi retomou a preferência salva e concluiu uma interação após iniciar com o Wi-Fi desligado.
+- [ ] Valide execução offline e métricas nas etapas WW-12 e WW-13.

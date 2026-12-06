@@ -66,6 +66,5 @@ if dest.exists() or dest.is_symlink():
 else:
     expected.rename(dest)
 PY
-[[ -e "$lumi/config/stt.json" ]] || install -m 0600 "$lumi/config/stt.example.json" "$lumi/config/stt.json"
-(cd "$lumi" && "$venv/bin/python" -c 'from importlib.metadata import version; from stt.config import STTConfig; assert version("vosk") == "0.3.45"; STTConfig().load(); import vosk; import ovos_bus_client')
-echo 'STT provisionado; valide fisicamente após ativar serviços.'
+"$venv/bin/python" "$ROOT/scripts/verify-stt-runtime.py" --lumi-root "$lumi" --seed-config
+echo 'STT e wake word provisionados; valide fisicamente após ativar serviços.'

@@ -28,10 +28,17 @@ grep -Fxq 'TriggerLimitIntervalSec=60s' templates/systemd/lumi-weather.path
 grep -Fxq 'TriggerLimitBurst=10' templates/systemd/lumi-weather.path
 grep -Fxq 'OnCalendar=*-*-* *:0/5:00' templates/systemd/lumi-weather.timer
 /usr/bin/python3 scripts/verify-artifacts.py --manifest-only
-grep -Fq 'lumi tts data services' install.sh
+grep -Fq 'lumi tts stt data services' install.sh
+grep -Eq '^LUMI_REF=[0-9a-f]{40}$' manifests/versions.env.example
+grep -Fq 'verify-stt-runtime.py' installers/stt.sh
+grep -Fq 'enable --now' installers/services.sh
+grep -Fq 'lumi-listening.service' installers/services.sh
+grep -Fxq 'Requires=lumi-messagebus.service' templates/systemd/lumi-listening.service
+grep -Fxq 'WantedBy=multi-user.target' templates/systemd/lumi-listening.service
+python3 -m unittest discover -s tests -p test_verify_stt_runtime.py
 grep -Fxq 'espeak-ng' manifests/apt-packages.txt
 grep -Fxq 'Environment="OLLAMA_KEEP_ALIVE=-1"' templates/ollama/lumi.conf
-for file in templates/ollama/lumi.conf templates/systemd/lumi-messagebus.service templates/systemd/lumi-speech.service; do
+for file in templates/ollama/lumi.conf templates/systemd/lumi-messagebus.service templates/systemd/lumi-speech.service templates/systemd/lumi-listening.service; do
  grep -Fxq 'IPAddressDeny=any' "$file"
  grep -Fxq 'IPAddressAllow=localhost' "$file"
 done
