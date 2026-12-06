@@ -1,5 +1,5 @@
 # Instalação experimental
-Não execute em produção sem backup. Use cartão separado e fonte estável. O script exige SHA completo da aplicação e driver, locks reais, versão uv e instalador Ollama revisado. O manifesto fixa o commit candidato da LUMI 0.7.0 após WW-10 e o SHA homologado do driver, além de UV 0.13.10. Use SHA completo verificado, não uma branch móvel. Não há instalação zero-touch homologada.
+Não execute em produção sem backup. Use cartão separado e fonte estável. O script exige SHA completo da aplicação e driver, locks reais, versão uv e instalador Ollama revisado. O manifesto fixa o commit da LUMI v0.7.0 e o SHA homologado do driver, além de UV 0.13.10. Use SHA completo verificado, não uma branch móvel. Não há instalação zero-touch homologada.
 
 1. Instale Raspberry Pi OS Lite ARM64 / Debian 13; habilite SSH conforme necessidade, crie usuário normal com sudo, verifique vcgencmd get_throttled (0x0).
 2. Clone lumi-config, copie manifests/versions.env.example para local.env. Preencha SHA de lumi e LCD-show; use versão uv observada e obtenha binário ARM64 da release oficial, verificando checksum. Coloque em ~/.local/bin/uv.

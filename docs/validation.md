@@ -21,7 +21,7 @@ Evidência de 27/11/2026: 39 testes automatizados, 11 verificações finais de t
 - [ ] Bloqueio de captura durante feedback e isolamento de eventos de outras interações.
 - [ ] Alimentação sem subtensão/throttling; não relaxar preflight.
 
-## Wake word candidata a 0.7.0
+## Wake word v0.7.0
 
 - [x] Verificador de runtime STT executado no Pi com as gramáticas de Lumi e Luna.
 - [ ] Em instalação limpa em cartão separado, confirme wake desativada por padrão e serviço de escuta habilitado.
