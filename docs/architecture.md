@@ -8,3 +8,5 @@ UI v0.3.8 (código funcional homologado; tag publicada): Home, Tela, Clima, Rede
 STT, TTS e wake word ainda não implementados. VPS somente extensão opcional futura.
 
 Áudio: configuração persistente, seleção dinâmica ALSA, descoberta de mixers, diagnósticos assíncronos e monitor UDEV integrado ao Display.
+
+Na integração opcional BT-AUDIO-01, a saída TTS usa ALSA `plug` → BlueALSA → BlueZ → caixa A2DP. A captura USB continua no dispositivo de entrada do STT. Consulte [Áudio](audio.md) para as opções de provisionamento.

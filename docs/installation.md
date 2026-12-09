@@ -16,3 +16,7 @@ O provisionamento de áudio preserva config/audio.json existente e instala o tem
 A etapa `tts` sucede `lumi` e precede `services`. Consulte [TTS](tts.md). O provisionamento precisa de rede para baixar dependências e modelos; Ollama e MessageBus são isolados após instalação. Não aplique sobre o protótipo homologado.
 
 A etapa `stt` sucede `tts`. Consulte [STT](stt.md). O modelo e os locks são verificados por SHA-256 observado no protótipo. A etapa também valida as gramáticas de wake word e preserva preferências locais. O Listening Service é habilitado na etapa `services` e aplica as preferências salvas a cada inicialização.
+
+### Bluetooth opcional para TTS
+
+Para um checkout LUMI com BT-AUDIO-01, habilite `ENABLE_BLUETOOTH_AUDIO=yes` em `local.env` e consulte [Áudio](audio.md) para configurar a caixa já pareada e rodar o diagnóstico. Preserve `/etc/asound.conf` e o JSON de instalações existentes. Em um Pi já provisionado com a pilha BlueZ/BlueALSA, aplique apenas o candidato e suas preferências locais.

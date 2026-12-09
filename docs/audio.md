@@ -13,4 +13,10 @@ ALSA direto, sem PulseAudio/PipeWire obrigatório. O instalador copia o template
 
 ## Validação e limites
 
-No protótipo Pi 3, microfone USB UACDemoV10 e saída Headphones homologados, inclusive 16/48 kHz, seleção, hot-plug, cancelamento e recuperação real do monitor. 39 testes automatizados e 11 verificações finais aprovados. Instalação limpa ainda não homologada. Bluetooth, medição de amplitude em tempo real e coordenação exclusiva STT/TTS pendentes.
+No protótipo Pi 3, microfone USB UACDemoV10 e saída Headphones homologados, inclusive 16/48 kHz, seleção, hot-plug, cancelamento e recuperação real do monitor. 39 testes automatizados e 11 verificações finais aprovados. Instalação limpa ainda não homologada. Medição de amplitude em tempo real e coordenação exclusiva STT/TTS pendentes.
+
+## Saída opcional do TTS por Bluetooth (BT-AUDIO-01)
+
+Use um checkout LUMI com BT-AUDIO-01. Habilite `ENABLE_BLUETOOTH_AUDIO=yes` em `local.env` para incluir BlueZ e BlueALSA na etapa `system`. Em uma nova configuração, informe `BLUETOOTH_AUDIO_ADDRESS` e `BLUETOOTH_AUDIO_PCM` para inicializar o bloco Bluetooth no JSON. Em uma instalação existente, preserve o JSON e altere apenas a seção `bluetooth` conforme `~/lumi/docs/BLUETOOTH-AUDIO.md`. Preserve a seleção de entrada USB. O operador gerencia o pareamento e o PCM ALSA preexistente.
+
+`bash doctor.sh` lista os PCMs e consulta a saída principal sem conectar a caixa nem emitir áudio. Confira `bluetoothctl info`, `bluealsa-cli list-pcms` e os journals se o PCM ou o perfil A2DP estiver indisponível. A validação física inclui desligar/religar a caixa e reiniciar o Pi após a ativação do candidato.

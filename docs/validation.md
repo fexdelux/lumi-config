@@ -28,3 +28,10 @@ Evidência de 27/11/2026: 39 testes automatizados, 11 verificações finais de t
 - [x] O verificador da etapa STT preservou byte a byte a configuração existente em um ambiente isolado no Pi.
 - [x] O mantenedor homologou a WW-11. O Pi retomou a preferência salva e concluiu uma interação após iniciar com o Wi-Fi desligado.
 - [ ] Valide execução offline e métricas nas etapas WW-12 e WW-13.
+
+## Saída Bluetooth BT-AUDIO-01 — candidato
+
+- [x] Infraestrutura BlueZ + BlueALSA, A2DP/SBC e PCM `lumi_speaker` homologados pelo mantenedor no Pi 3.
+- [ ] Aplicar o candidato e confirmar TTS, microfone USB e wake word → STT → Ollama → TTS com a caixa.
+- [ ] Desligar e religar a caixa, repetir com fallback explícito e confirmar a recuperação após reboot. Conferir persistência do JSON e ausência de autoativação.
+- [ ] Registrar o aceite do operador após o roteiro em `~/lumi/docs/BLUETOOTH-AUDIO.md`.

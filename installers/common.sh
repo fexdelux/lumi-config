@@ -18,6 +18,7 @@ preflight(){
  [[ "$(uname -m)" = aarch64 ]] || fail 'ARM64 necessário.'
  grep -q '^VERSION_ID="13"' /etc/os-release || fail 'Debian 13 necessário.'
  [[ -r /proc/device-tree/model ]] && grep -aq 'Raspberry Pi 3 Model B' /proc/device-tree/model || fail 'Hardware fora da baseline.'
+ [[ "${ENABLE_BLUETOOTH_AUDIO:-no}" =~ ^(yes|no)$ ]] || fail 'ENABLE_BLUETOOTH_AUDIO deve ser yes ou no.'
  require sudo; require git; require vcgencmd
  [[ "$(vcgencmd get_throttled)" = throttled=0x0 ]] || fail 'Alimentação: resolva subtensão/throttling antes da instalação.'
  pin "${LUMI_REF:-}"; pin "${LCD_REF:-}"
@@ -38,7 +39,19 @@ preflight(){
   printf '%s  %s\n' "$OLLAMA_INSTALLER_SHA256" "$OLLAMA_INSTALLER" | sha256sum -c -
  fi
 }
-system(){ mapfile -t packages < "$ROOT/manifests/apt-packages.txt"; sudo apt-get update; sudo apt-get install -y "${packages[@]}"; sudo usermod -aG audio,video,input "$USER"; }
+system(){
+ local -a packages
+ mapfile -t packages < "$ROOT/manifests/apt-packages.txt"
+ if [[ "${ENABLE_BLUETOOTH_AUDIO:-no}" = yes ]]; then
+  packages+=(bluez bluez-alsa-utils libasound2-plugin-bluez)
+ fi
+ sudo apt-get update
+ sudo apt-get install -y "${packages[@]}"
+ if [[ "${ENABLE_BLUETOOTH_AUDIO:-no}" = yes ]]; then
+  sudo systemctl enable --now bluetooth.service bluealsa.service
+ fi
+ sudo usermod -aG audio,video,input "$USER"
+}
 memory(){ bash "$ROOT/installers/memory.sh"; }
 python(){
  local uv="$HOME/.local/bin/uv"
@@ -94,9 +107,29 @@ lumi(){
  mkdir -p "$HOME/lumi/"{config,cache,logs}
  local uv="$HOME/.local/bin/uv"
  for skill in lumi-identity lumi-fallback; do "$uv" pip install --python "$HOME/.venvs/ovos312/bin/python" --no-deps --no-build-isolation --reinstall "$HOME/lumi/skills/$skill"; done
- for name in display weather audio; do
+ for name in display weather; do
   [[ -e "$HOME/lumi/config/$name.json" ]] || cp "$ROOT/templates/display/$name.json" "$HOME/lumi/config/$name.json"
  done
+ if [[ ! -e "$HOME/lumi/config/audio.json" && ! -L "$HOME/lumi/config/audio.json" ]]; then
+  if [[ "${ENABLE_BLUETOOTH_AUDIO:-no}" = yes ]]; then
+   (cd "$HOME/lumi" && /usr/bin/python3 - "$ROOT/templates/display/audio.json" \
+     "${BLUETOOTH_AUDIO_ADDRESS:-}" "${BLUETOOTH_AUDIO_PCM:-lumi_speaker}" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+from ui.providers.audio_config import AudioConfig
+
+template, address, pcm = sys.argv[1:]
+data = json.loads(Path(template).read_text())
+data["bluetooth"].update(enabled=True, address=address, pcm=pcm)
+AudioConfig("config/audio.json").save(data)
+PYTHON
+   )
+  else
+   cp "$ROOT/templates/display/audio.json" "$HOME/lumi/config/audio.json"
+  fi
+ fi
  touch "$HOME/lumi/cache/weather.request"
 }
 tts(){ bash "$ROOT/installers/tts.sh"; }
